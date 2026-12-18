@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Farmer Dashboard — AgriProfit Mobile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cream': '#FBF9F1',
+        'on-cream': '#171D15',
+        'harvest-gold': '#FACC15',
+        'on-harvest-gold': '#231B00',
+        'harvest-yellow': '#735C00',
+        'on-harvest-yellow': '#FFFFFF',
+        'harvest-yellow-container': '#FFE083',
+        'on-harvest-yellow-container': '#231B00',
+        'success': '#1B5E20',
+        'on-success': '#FFFFFF',
+        'warning': '#B56100',
+        'on-warning': '#060606',
+        'light-primary': '#00450D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1B5E20',
+        'light-on-primary-container': '#90D689',
+        'light-secondary': '#2C6B2D',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#AEF4A6',
+        'light-on-secondary-container': '#171D15',
+        'light-tertiary': '#5C2F00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7E4200',
+        'light-on-tertiary-container': '#FFB579',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F5FCEE',
+        'light-on-background': '#171D15',
+        'light-surface': '#F5FCEE',
+        'light-surface-dim': '#D5DCCF',
+        'light-surface-bright': '#F5FCEE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#EFF6E8',
+        'light-surface-container': '#E9F0E3',
+        'light-surface-container-high': '#E4EADD',
+        'light-surface-container-highest': '#DEE5D7',
+        'light-on-surface': '#171D15',
+        'light-surface-variant': '#DCE5D6',
+        'light-on-surface-variant': '#41493E',
+        'light-outline': '#717A6D',
+        'light-outline-variant': '#C0C9BB',
+        'light-inverse-surface': '#2C3229',
+        'light-inverse-on-surface': '#ECF3E5',
+        'light-inverse-primary': '#91D78A',
+        'dark-primary': '#91D78A',
+        'dark-on-primary': '#003909',
+        'dark-primary-container': '#1B5E20',
+        'dark-on-primary-container': '#90D689',
+        'dark-secondary': '#93D78C',
+        'dark-on-secondary': '#003909',
+        'dark-secondary-container': '#13551A',
+        'dark-on-secondary-container': '#85C87F',
+        'dark-tertiary': '#FFB77D',
+        'dark-on-tertiary': '#4D2600',
+        'dark-tertiary-container': '#7E4200',
+        'dark-on-tertiary-container': '#FFB579',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0F150D',
+        'dark-on-background': '#DEE5D7',
+        'dark-surface': '#0F150D',
+        'dark-surface-dim': '#0F150D',
+        'dark-surface-bright': '#343B32',
+        'dark-surface-container-lowest': '#0A1008',
+        'dark-surface-container-low': '#171D15',
+        'dark-surface-container': '#1B2119',
+        'dark-surface-container-high': '#252C23',
+        'dark-surface-container-highest': '#30372D',
+        'dark-on-surface': '#DEE5D7',
+        'dark-surface-variant': '#41493E',
+        'dark-on-surface-variant': '#C0C9BB',
+        'dark-outline': '#8A9386',
+        'dark-outline-variant': '#41493E',
+        'dark-inverse-surface': '#DEE5D7',
+        'dark-inverse-on-surface': '#2C3229',
+        'dark-inverse-primary': '#2A6B2C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Mobile App Top Bar -->
+    <header class="sticky top-0 z-30 bg-light-primary text-light-on-primary px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-harvest-gold text-[24px]" aria-hidden="true">agriculture</span>
+        <span class="font-headline text-title-lg text-light-on-primary">AgriProfit</span>
+      </div>
+      <span class="px-3 py-1 rounded-full bg-light-primary-container text-harvest-gold font-label text-label-sm">Nashik, MH</span>
+    </header>
+
+    <main class="flex-1 px-4 py-5 flex flex-col gap-5">
+      <!-- Welcome -->
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile text-light-on-surface">Namaskar, Rajesh Patil</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant">Niphad Taluka • Updated 16 Dec 2026</p>
+      </div>
+
+      <!-- KPI Cards -->
+      <section class="grid grid-cols-2 gap-3">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Products Listed</span>
+          <span class="font-headline text-headline-md text-light-on-surface tabular-nums">3 Crops</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">67 Quintals</span>
+        </div>
+        <div class="bg-cream border border-light-outline-variant rounded-lg p-4 flex flex-col gap-1">
+          <span class="font-label text-label-sm text-light-on-surface-variant">Est. Net Profit</span>
+          <span class="font-headline text-headline-md text-light-primary tabular-nums">₹3,02,750</span>
+          <span class="font-body text-body-md text-light-on-surface-variant">After expenses</span>
+        </div>
+      </section>
+
+      <!-- Recommended Market -->
+      <section class="bg-cream border-2 border-harvest-gold rounded-xl p-4 flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-harvest-gold text-on-harvest-gold font-label text-label-sm mb-1.5">Recommended Market</span>
+            <h2 class="font-title text-title-lg text-on-cream">Lasalgaon APMC</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant">Red Onion (30 qtl) • 42 km</p>
+          </div>
+          <span class="font-title text-title-lg text-light-primary tabular-nums">₹81,750</span>
+        </div>
+        <a href="../profit-comparison-mobile/ProfitComparisonMobile.html" class="inline-flex items-center justify-center w-full min-h-[48px] px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">
+          <span>View Profit Breakdown</span>
+        </a>
+      </section>
+
+      <!-- Available Market Prices -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-light-on-surface">Available Market Prices</h2>
+          <a href="../market-prices-mobile/MarketPriceComparisonMobile.html" class="font-label text-label-md text-light-primary">See All</a>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+          <div class="p-4 flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">Lasalgaon APMC</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">Red Onion • Nashik</p>
+            </div>
+            <span class="font-mono text-mono-md text-light-primary tabular-nums">₹2,850 / qtl</span>
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">Vashi APMC</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">Red Onion • Navi Mumbai</p>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums">₹3,020 / qtl</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Recent Crop Listings -->
+      <section class="flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-light-on-surface">Recent Crop Listings</h2>
+          <a href="../add-product-mobile/AddProductMobile.html" class="font-label text-label-md text-light-primary">+ Add Crop</a>
+        </div>
+        <div class="flex flex-col gap-3">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3 flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBh0O1MvMh7mDWz85usyrm1bbibTU5XmuTyC0Ujj_Pqjg9B1ENSAY4PYY9N7mNww20WdwCEAtnFFHMfUKu-ydBhs8MNWB4XSfCGe__GxlrggJYEWy8IDayK5IGelNbLAGnekK0uoQoAwADA20IXylOetFTefzaWMGUdeUqWqsxtg_qvkYxIC5qflTJzB0R32_ZCa4pVtjfaVh1LhaZoyfZftqIv_kTInGeqOPVMkhm-Bv6fEDB3Q_g2yg" alt="Red Onion" class="w-16 h-16 object-cover rounded-md shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-light-on-surface">Red Onion (Bhima Super)</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">30 qtl • Grade A</p>
+              <p class="font-mono text-mono-md text-light-primary tabular-nums">Est. ₹81,750 Net</p>
+            </div>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-3 flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCU4Qg8DgNJrUNHeDO8dkMEvP5r6OMePNz_H3mgNbWuLLcq_BI9NPItDyHW868f4-WZxHvq0H20LYdkFEKP-KkRK_cl5pO2nU-cnTCPYFwmD0HpkVU6gbzcgvhtuOw8XJpCG9BmG3S4tATM7nS9zlG0nJit7n8o0thUuG5rwQMHumpJQPSPJaOn594WG6sRjiRdD7EjVjwo82tT9rirodHQObra7lZP64ck6telEZ2fGe1nrBcOUyjJ" alt="Soyabean" class="w-16 h-16 object-cover rounded-md shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-title text-title-md text-light-on-surface">Soyabean (JS-335)</p>
+              <p class="font-body text-body-md text-light-on-surface-variant">25 qtl • Grade A</p>
+              <p class="font-mono text-mono-md text-light-primary tabular-nums">Est. ₹1,14,200 Net</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-4 h-18">
+      <a href="FarmerDashboardMobile.html" class="flex flex-col items-center justify-center py-2 text-light-primary bg-light-secondary-container">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">dashboard</span>
+        <span class="font-label text-label-sm">Dashboard</span>
+      </a>
+      <a href="../add-product-mobile/AddProductMobile.html" class="flex flex-col items-center justify-center py-2 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_circle</span>
+        <span class="font-label text-label-sm">Add Crop</span>
+      </a>
+      <a href="../market-prices-mobile/MarketPriceComparisonMobile.html" class="flex flex-col items-center justify-center py-2 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm">Prices</span>
+      </a>
+      <a href="../profit-comparison-mobile/ProfitComparisonMobile.html" class="flex flex-col items-center justify-center py-2 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">trending_up</span>
+        <span class="font-label text-label-sm">Profit</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
